@@ -1,0 +1,497 @@
+<div class="dealer-management-container">
+  <!-- Header -->
+  <div class="header-section">
+    <div class="d-flex justify-content-between align-items-center">
+      <div class="d-flex align-items-center">
+        <img src="assets/images/mahindra-logo.png" alt="Mahindra" class="logo" />
+        <div class="ms-3">
+          <h4 class="mb-0 text-danger">Dealer Management System v2.0</h4>
+          <small class="text-muted">Tuesday, 5 August 2025 | 10:51:04 AM</small>
+        </div>
+      </div>
+      <div class="dealer-info">
+        <div class="text-end">
+          <span class="badge bg-success">DEALER ADMIN</span>
+          <div class="mt-1">
+            <small><strong>Hello, TARAWADE MOTORS [PUNE]</strong></small><br>
+            <small>Login: EMP1147 | Mob: 11111111111</small>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Navigation Breadcrumb -->
+  <nav class="breadcrumb-nav">
+    <ol class="breadcrumb">
+      <li class="breadcrumb-item"><a href="/dashboard"><i class="fa fa-home"></i></a></li>
+      <li class="breadcrumb-item"><a href="/sales">Sales</a></li>
+      <li class="breadcrumb-item active">Enquiry Creation</li>
+    </ol>
+  </nav>
+
+  <!-- Main Form -->
+  <div class="enquiry-form-container">
+    <div class="form-header">
+      <div class="d-flex align-items-center">
+        <i class="fa fa-edit fa-2x text-danger me-3"></i>
+        <h5 class="mb-0 text-danger">Enquiry Creation</h5>
+      </div>
+    </div>
+
+    <form [formGroup]="enquiryForm" (ngSubmit)="onSubmit()" class="enquiry-form">
+      <!-- Enquiry Information Section -->
+      <div class="section-card">
+        <div class="section-header">
+          <h6 class="text-danger mb-3">Enquiry Information</h6>
+        </div>
+
+        <div class="row">
+          <!-- First Row -->
+          <div class="col-md-2">
+            <label class="form-label">Prospect No.</label>
+            <div class="input-group">
+              <input type="text" class="form-control" formControlName="prospectNo" readonly>
+              <button type="button" class="btn btn-outline-secondary btn-sm">
+                <i class="fa fa-search"></i>
+              </button>
+            </div>
+          </div>
+          
+          <div class="col-md-2">
+            <label class="form-label">Prospect Date</label>
+            <input type="date" class="form-control" formControlName="prospectDate">
+          </div>
+
+          <div class="col-md-2">
+            <label class="form-label">Enquiry No.</label>
+            <div class="input-group">
+              <input type="text" class="form-control" readonly placeholder="Auto-generated">
+              <button type="button" class="btn btn-outline-secondary btn-sm">
+                <i class="fa fa-search"></i>
+              </button>
+            </div>
+          </div>
+
+          <div class="col-md-2">
+            <label class="form-label">Enquiry Date <span class="text-danger">*</span></label>
+            <input type="date" class="form-control" formControlName="enquiryDate" 
+                   [class.is-invalid]="isFieldInvalid('enquiryDate')">
+          </div>
+
+          <div class="col-md-2">
+            <label class="form-label">Customer Category <span class="text-danger">*</span></label>
+            <select class="form-select" formControlName="customerCategory" disabled>
+              <option value="">Select</option>
+              <option *ngFor="let category of customerCategories" [value]="category">
+                {{ EnumLabels.CustomerCategory[category] }}
+              </option>
+            </select>
+          </div>
+
+          <div class="col-md-2">
+            <label class="form-label">Customer Name <span class="text-danger">*</span></label>
+            <input type="text" class="form-control" formControlName="customerName" disabled>
+          </div>
+        </div>
+
+        <div class="row mt-3">
+          <!-- Second Row -->
+          <div class="col-md-2">
+            <label class="form-label">Customer Id <span class="text-danger">*</span></label>
+            <div class="input-group">
+              <input type="text" class="form-control" formControlName="customerId" 
+                     [class.is-invalid]="isFieldInvalid('customerId')">
+              <button type="button" class="btn btn-outline-secondary btn-sm">
+                <i class="fa fa-search"></i>
+              </button>
+            </div>
+          </div>
+
+          <div class="col-md-2">
+            <label class="form-label">Customer Type <span class="text-danger">*</span></label>
+            <select class="form-select" formControlName="customerType" disabled>
+              <option value="">Select</option>
+              <option *ngFor="let type of customerTypes" [value]="type">
+                {{ EnumLabels.CustomerType[type] }}
+              </option>
+            </select>
+          </div>
+
+          <div class="col-md-2">
+            <label class="form-label">Email Id</label>
+            <input type="email" class="form-control" formControlName="emailId" disabled>
+          </div>
+
+          <div class="col-md-2">
+            <label class="form-label">Enquiry Stage <span class="text-danger">*</span></label>
+            <select class="form-select" formControlName="enquiryStage">
+              <option value="PROSPECT">PROSPECT</option>
+              <option *ngFor="let stage of enquiryStages" [value]="stage">
+                {{ EnumLabels.EnquiryStage[stage] }}
+              </option>
+            </select>
+          </div>
+
+          <div class="col-md-2">
+            <label class="form-label">Segment <span class="text-danger">*</span></label>
+            <select class="form-select" formControlName="segment" 
+                    [class.is-invalid]="isFieldInvalid('segment')">
+              <option value="">Select</option>
+              <option *ngFor="let segment of segments" [value]="segment">
+                {{ EnumLabels.Segment[segment] }}
+              </option>
+            </select>
+          </div>
+        </div>
+
+        <div class="row mt-3">
+          <!-- Third Row -->
+          <div class="col-md-2">
+            <label class="form-label">Contact No <span class="text-danger">*</span></label>
+            <input type="text" class="form-control" formControlName="contactNo" disabled>
+          </div>
+
+          <div class="col-md-2">
+            <label class="form-label">Role</label>
+            <select class="form-select" formControlName="role">
+              <option value="">Select</option>
+            </select>
+          </div>
+
+          <div class="col-md-2">
+            <label class="form-label">User <span class="text-danger">*</span></label>
+            <select class="form-select" formControlName="userId" 
+                    [class.is-invalid]="isFieldInvalid('userId')">
+              <option value="">Select</option>
+              <option *ngFor="let user of users" [value]="user.userId">
+                {{ user.fullName }}
+              </option>
+            </select>
+          </div>
+
+          <div class="col-md-2">
+            <label class="form-label">Source of Enquiry <span class="text-danger">*</span></label>
+            <select class="form-select" formControlName="sourceOfEnquiry" 
+                    [class.is-invalid]="isFieldInvalid('sourceOfEnquiry')">
+              <option value="">Select</option>
+              <option *ngFor="let source of sourceOfEnquiries" [value]="source">
+                {{ EnumLabels.SourceOfEnquiry[source] }}
+              </option>
+            </select>
+          </div>
+
+          <div class="col-md-2">
+            <label class="form-label">Microhub</label>
+            <select class="form-select" formControlName="microhubId">
+              <option value="">Select</option>
+              <option *ngFor="let hub of microhubs" [value]="hub.microhubId">
+                {{ hub.microhubName }}
+              </option>
+            </select>
+          </div>
+
+          <div class="col-md-2">
+            <label class="form-label">Multiple Contacts</label>
+            <div class="form-check mt-2">
+              <input class="form-check-input" type="checkbox" formControlName="multipleContacts">
+            </div>
+          </div>
+        </div>
+
+        <div class="row mt-3">
+          <div class="col-md-4">
+            <label class="form-label">Exchange Vehicle Info</label>
+            <div class="form-check">
+              <input class="form-check-input" type="checkbox" formControlName="exchangeVehicleInfo">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interested Model Information Section -->
+      <div class="section-card mt-4">
+        <div class="section-header">
+          <h6 class="text-danger mb-3">Interested Model Information</h6>
+        </div>
+
+        <div formArrayName="vehicleDetails">
+          <div *ngFor="let vehicle of vehicleDetailsArray.controls; let i = index" 
+               [formGroupName]="i" class="vehicle-detail-group">
+            
+            <div class="row">
+              <!-- First Row of Vehicle Details -->
+              <div class="col-md-2">
+                <label class="form-label">Model Code</label>
+                <div class="input-group">
+                  <select class="form-select" formControlName="modelCode" 
+                          (change)="onModelCodeChange(i)">
+                    <option value="">Select</option>
+                    <option *ngFor="let model of vehicleModels" [value]="model.modelCode">
+                      {{ model.modelCode }}
+                    </option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="col-md-2">
+                <label class="form-label">Vehicle Category <span class="text-danger">*</span></label>
+                <select class="form-select" formControlName="vehicleCategory" 
+                        (change)="onVehicleCategoryChange(i)">
+                  <option value="">Select</option>
+                  <option *ngFor="let category of vehicleCategories" [value]="category">
+                    {{ EnumLabels.VehicleCategory[category] }}
+                  </option>
+                </select>
+              </div>
+
+              <div class="col-md-2">
+                <label class="form-label">Platform</label>
+                <select class="form-select" formControlName="platform">
+                  <option value="">Select</option>
+                  <option value="Bolero Pickup">Bolero Pickup</option>
+                  <option value="Supro">Supro</option>
+                  <option value="Furio">Furio</option>
+                  <option value="Blazo">Blazo</option>
+                </select>
+              </div>
+
+              <div class="col-md-2">
+                <label class="form-label">Model Offered</label>
+                <select class="form-select" formControlName="modelOffered">
+                  <option value="">Select</option>
+                  <option *ngFor="let model of vehicleModels" [value]="model.modelName">
+                    {{ model.modelName }}
+                  </option>
+                </select>
+              </div>
+
+              <div class="col-md-2">
+                <label class="form-label">Gear box</label>
+                <select class="form-select" formControlName="gearBox">
+                  <option *ngFor="let gear of gearBoxes" [value]="gear">
+                    {{ gear }}
+                  </option>
+                </select>
+              </div>
+
+              <div class="col-md-2">
+                <label class="form-label">Cabin</label>
+                <select class="form-select" formControlName="cabin">
+                  <option value="">Select</option>
+                  <option *ngFor="let cabin of cabinTypes" [value]="cabin">
+                    {{ cabin.replace('_', ' ') }}
+                  </option>
+                </select>
+              </div>
+            </div>
+
+            <div class="row mt-3">
+              <!-- Second Row of Vehicle Details -->
+              <div class="col-md-2">
+                <label class="form-label">Wheelbase</label>
+                <select class="form-select" formControlName="wheelbase">
+                  <option value="">Select</option>
+                  <option value="2680">2680mm</option>
+                  <option value="3350">3350mm</option>
+                  <option value="4200">4200mm</option>
+                </select>
+              </div>
+
+              <div class="col-md-2">
+                <label class="form-label">Suspension</label>
+                <select class="form-select" formControlName="suspension">
+                  <option *ngFor="let susp of suspensionTypes" [value]="susp">
+                    {{ susp.replace('_', ' ') }}
+                  </option>
+                </select>
+              </div>
+
+              <div class="col-md-2">
+                <label class="form-label">Load Body Type</label>
+                <select class="form-select" formControlName="loadBodyType">
+                  <option value="">Select</option>
+                  <option value="Fixed Body">Fixed Body</option>
+                  <option value="Tipper Body">Tipper Body</option>
+                  <option value="Container Body">Container Body</option>
+                </select>
+              </div>
+
+              <div class="col-md-2">
+                <label class="form-label">HVAC</label>
+                <select class="form-select" formControlName="hvac">
+                  <option *ngFor="let hvac of hvacTypes" [value]="hvac">
+                    {{ hvac.replace('_', ' ') }}
+                  </option>
+                </select>
+              </div>
+
+              <div class="col-md-2">
+                <label class="form-label">ABS</label>
+                <select class="form-select" formControlName="abs">
+                  <option *ngFor="let abs of absTypes" [value]="abs">
+                    {{ abs.replace('_', ' ') }}
+                  </option>
+                </select>
+              </div>
+
+              <div class="col-md-2">
+                <label class="form-label">Tyre</label>
+                <select class="form-select" formControlName="tyre">
+                  <option value="">Select</option>
+                  <option value="Tubeless">Tubeless</option>
+                  <option value="Tube Type">Tube Type</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="row mt-3">
+              <!-- Third Row of Vehicle Details -->
+              <div class="col-md-2">
+                <label class="form-label">Colour</label>
+                <select class="form-select" formControlName="colour">
+                  <option value="">Select</option>
+                  <option value="White">White</option>
+                  <option value="Red">Red</option>
+                  <option value="Blue">Blue</option>
+                  <option value="Silver">Silver</option>
+                </select>
+              </div>
+
+              <div class="col-md-2">
+                <label class="form-label">Seating Capacity</label>
+                <select class="form-select" formControlName="seatingCapacity">
+                  <option value="">Select</option>
+                  <option value="2">2</option>
+                  <option value="3">3</option>
+                  <option value="41">41</option>
+                  <option value="49">49</option>
+                </select>
+              </div>
+
+              <div class="col-md-2">
+                <label class="form-label">Sitting Layout</label>
+                <select class="form-select" formControlName="sittingLayout">
+                  <option value="">Select</option>
+                  <option value="2+1">2+1</option>
+                  <option value="2+2">2+2</option>
+                  <option value="3+2">3+2</option>
+                </select>
+              </div>
+
+              <div class="col-md-2">
+                <label class="form-label">Steering</label>
+                <select class="form-select" formControlName="steering">
+                  <option *ngFor="let steering of steeringTypes" [value]="steering">
+                    {{ steering.replace('_', ' ') }}
+                  </option>
+                </select>
+              </div>
+
+              <div class="col-md-2">
+                <label class="form-label">Speed Governor</label>
+                <select class="form-select" formControlName="speedGovernor">
+                  <option *ngFor="let option of yesNoOptions" [value]="option">
+                    {{ EnumLabels.YesNo[option] }}
+                  </option>
+                </select>
+              </div>
+
+              <div class="col-md-2">
+                <label class="form-label">Emission Norms</label>
+                <select class="form-select" formControlName="emissionNorms">
+                  <option *ngFor="let norm of emissionNorms" [value]="norm">
+                    {{ norm }}
+                  </option>
+                </select>
+              </div>
+            </div>
+
+            <div class="row mt-3">
+              <!-- Fourth Row of Vehicle Details -->
+              <div class="col-md-2">
+                <label class="form-label">GPS</label>
+                <select class="form-select" formControlName="gps">
+                  <option *ngFor="let option of yesNoOptions" [value]="option">
+                    {{ EnumLabels.YesNo[option] }}
+                  </option>
+                </select>
+              </div>
+
+              <div class="col-md-2">
+                <label class="form-label">Vehicle Length</label>
+                <select class="form-select" formControlName="vehicleLength">
+                  <option value="">Select</option>
+                  <option value="3.5">3.5m</option>
+                  <option value="4.5">4.5m</option>
+                  <option value="6.0">6.0m</option>
+                  <option value="9.0">9.0m</option>
+                </select>
+              </div>
+
+              <div class="col-md-2">
+                <label class="form-label">Quantity</label>
+                <input type="number" class="form-control" formControlName="quantityRequired" min="1">
+              </div>
+
+              <div class="col-md-2">
+                <label class="form-label">Expected Price</label>
+                <input type="number" class="form-control" formControlName="expectedPrice" 
+                       placeholder="₹">
+              </div>
+
+              <div class="col-md-2">
+                <label class="form-label">Delivery Timeline</label>
+                <input type="text" class="form-control" formControlName="deliveryTimeline" 
+                       placeholder="e.g., 30 days">
+              </div>
+
+              <div class="col-md-2 d-flex align-items-end">
+                <button type="button" class="btn btn-danger btn-sm me-2" (click)="getModelCode()">
+                  <i class="fa fa-list"></i> Get Model Code
+                </button>
+                <button type="button" class="btn btn-outline-danger btn-sm" 
+                        (click)="removeVehicleDetail(i)" 
+                        [disabled]="vehicleDetailsArray.length === 1">
+                  <i class="fa fa-trash"></i>
+                </button>
+              </div>
+            </div>
+
+            <hr *ngIf="i < vehicleDetailsArray.length - 1" class="my-4">
+          </div>
+
+          <div class="text-end mt-3">
+            <button type="button" class="btn btn-outline-primary btn-sm" (click)="addVehicleDetail()">
+              <i class="fa fa-plus"></i> Add Vehicle Detail
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Form Actions -->
+      <div class="form-actions mt-4">
+        <div class="d-flex justify-content-center gap-3">
+          <button type="submit" class="btn btn-success" [disabled]="loading">
+            <i class="fa fa-check"></i>
+            {{ loading ? 'Submitting...' : 'Submit' }}
+          </button>
+          
+          <button type="button" class="btn btn-secondary" (click)="onClear()">
+            <i class="fa fa-refresh"></i>
+            Clear
+          </button>
+          
+          <button type="button" class="btn btn-dark" (click)="onBack()">
+            <i class="fa fa-arrow-left"></i>
+            Back
+          </button>
+        </div>
+        
+        <div class="text-center mt-3">
+          <small class="text-muted">Session Idle: 1747 sec</small>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>
