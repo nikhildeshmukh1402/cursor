@@ -1,0 +1,84 @@
+server:
+  port: 8080
+  servlet:
+    context-path: /api
+
+spring:
+  application:
+    name: dealer-management-system
+  
+  datasource:
+    url: jdbc:mysql://localhost:3306/dealer_management_system?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true
+    username: root
+    password: password
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    show-sql: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.MySQLDialect
+        format_sql: true
+        use_sql_comments: true
+    defer-datasource-initialization: true
+    
+  sql:
+    init:
+      mode: never
+
+  security:
+    jwt:
+      secret: mahindra-dealer-management-secret-key-2025
+      expiration: 86400000 # 24 hours in milliseconds
+
+# Logging
+logging:
+  level:
+    com.mahindra: DEBUG
+    org.springframework.security: DEBUG
+    org.hibernate.SQL: DEBUG
+    org.hibernate.type.descriptor.sql.BasicBinder: TRACE
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} - %msg%n"
+    file: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n"
+  file:
+    name: logs/dealer-management-system.log
+
+# Swagger/OpenAPI Configuration
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+    disable-swagger-default-url: true
+    display-request-duration: true
+    display-operation-id: true
+
+# Management endpoints
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+  endpoint:
+    health:
+      show-details: always
+
+# Application specific configurations
+app:
+  dealer:
+    name: "Tarawade Motors"
+    code: "PUNE001"
+    region: "West"
+  
+  pagination:
+    default-page-size: 20
+    max-page-size: 100
+    
+  enquiry:
+    auto-generate-numbers: true
+    number-prefix:
+      enquiry: "ENQ"
+      prospect: "PROS"
