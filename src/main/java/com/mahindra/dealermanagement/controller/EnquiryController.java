@@ -9,8 +9,7 @@ import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
-import lombok.RequiredArgsConstructor;
-import lombok.extern.slf4j.Slf4j;
+
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.web.PageableDefault;
@@ -22,24 +21,26 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/enquiries")
-@RequiredArgsConstructor
-@Slf4j
 @Tag(name = "Enquiry Management", description = "APIs for managing vehicle enquiries")
 public class EnquiryController {
 
     private final EnquiryService enquiryService;
+
+    public EnquiryController(EnquiryService enquiryService) {
+        this.enquiryService = enquiryService;
+    }
 
     @PostMapping
     @Operation(summary = "Create new enquiry", description = "Create a new vehicle enquiry with customer and vehicle details")
     public ResponseEntity<ApiResponse<EnquiryResponse>> createEnquiry(
             @Valid @RequestBody EnquiryCreateRequest request) {
         try {
-            log.info("Creating new enquiry for customer: {}", request.getCustomerId());
+            System.out.println("Creating new enquiry for customer: " + request.getCustomerId());
             EnquiryResponse response = enquiryService.createEnquiry(request);
             return ResponseEntity.status(HttpStatus.CREATED)
                     .body(ApiResponse.success("Enquiry created successfully", response));
         } catch (Exception e) {
-            log.error("Error creating enquiry: {}", e.getMessage(), e);
+            System.err.println("Error creating enquiry: " + e.getMessage());
             return ResponseEntity.status(HttpStatus.BAD_REQUEST)
                     .body(ApiResponse.error("Failed to create enquiry", e.getMessage()));
         }

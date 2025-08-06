@@ -5,17 +5,11 @@ import jakarta.persistence.*;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
-import lombok.*;
 
 import java.math.BigDecimal;
 
 @Entity
 @Table(name = "vehicle_models")
-@Getter
-@Setter
-@NoArgsConstructor
-@AllArgsConstructor
-@Builder
 public class VehicleModel extends BaseEntity {
 
     @Id
@@ -51,4 +45,79 @@ public class VehicleModel extends BaseEntity {
 
     @Column(name = "payload_capacity", precision = 8, scale = 2)
     private BigDecimal payloadCapacity;
+
+    // Default constructor
+    public VehicleModel() {}
+
+    // Constructor with essential parameters
+    public VehicleModel(String modelCode, String modelName, VehicleCategory vehicleCategory) {
+        this.modelCode = modelCode;
+        this.modelName = modelName;
+        this.vehicleCategory = vehicleCategory;
+    }
+
+    // Getters and Setters
+    public Long getModelId() {
+        return modelId;
+    }
+
+    public void setModelId(Long modelId) {
+        this.modelId = modelId;
+    }
+
+    public String getModelCode() {
+        return modelCode;
+    }
+
+    public void setModelCode(String modelCode) {
+        this.modelCode = modelCode;
+    }
+
+    public String getModelName() {
+        return modelName;
+    }
+
+    public void setModelName(String modelName) {
+        this.modelName = modelName;
+    }
+
+    public VehicleCategory getVehicleCategory() {
+        return vehicleCategory;
+    }
+
+    public void setVehicleCategory(VehicleCategory vehicleCategory) {
+        this.vehicleCategory = vehicleCategory;
+    }
+
+    public String getPlatform() {
+        return platform;
+    }
+
+    public void setPlatform(String platform) {
+        this.platform = platform;
+    }
+
+    public String getWheelbase() {
+        return wheelbase;
+    }
+
+    public void setWheelbase(String wheelbase) {
+        this.wheelbase = wheelbase;
+    }
+
+    public BigDecimal getGrossVehicleWeight() {
+        return grossVehicleWeight;
+    }
+
+    public void setGrossVehicleWeight(BigDecimal grossVehicleWeight) {
+        this.grossVehicleWeight = grossVehicleWeight;
+    }
+
+    public BigDecimal getPayloadCapacity() {
+        return payloadCapacity;
+    }
+
+    public void setPayloadCapacity(BigDecimal payloadCapacity) {
+        this.payloadCapacity = payloadCapacity;
+    }
 }

@@ -3,15 +3,9 @@ package com.mahindra.dealermanagement.entity;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
-import lombok.*;
 
 @Entity
 @Table(name = "lookup_tables")
-@Getter
-@Setter
-@NoArgsConstructor
-@AllArgsConstructor
-@Builder
 public class LookupTable extends BaseEntity {
 
     @Id
@@ -30,6 +24,48 @@ public class LookupTable extends BaseEntity {
     private String value;
 
     @Column(name = "display_order")
-    @Builder.Default
     private Integer displayOrder = 0;
+
+    // Default constructor
+    public LookupTable() {}
+
+    // Constructor with essential parameters
+    public LookupTable(String category, String value, Integer displayOrder) {
+        this.category = category;
+        this.value = value;
+        this.displayOrder = displayOrder != null ? displayOrder : 0;
+    }
+
+    // Getters and Setters
+    public Long getId() {
+        return id;
+    }
+
+    public void setId(Long id) {
+        this.id = id;
+    }
+
+    public String getCategory() {
+        return category;
+    }
+
+    public void setCategory(String category) {
+        this.category = category;
+    }
+
+    public String getValue() {
+        return value;
+    }
+
+    public void setValue(String value) {
+        this.value = value;
+    }
+
+    public Integer getDisplayOrder() {
+        return displayOrder;
+    }
+
+    public void setDisplayOrder(Integer displayOrder) {
+        this.displayOrder = displayOrder;
+    }
 }

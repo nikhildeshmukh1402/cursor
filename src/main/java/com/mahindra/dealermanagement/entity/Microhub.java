@@ -3,15 +3,9 @@ package com.mahindra.dealermanagement.entity;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
-import lombok.*;
 
 @Entity
 @Table(name = "microhubs")
-@Getter
-@Setter
-@NoArgsConstructor
-@AllArgsConstructor
-@Builder
 public class Microhub extends BaseEntity {
 
     @Id
@@ -31,4 +25,47 @@ public class Microhub extends BaseEntity {
     @Size(max = 50)
     @Column(name = "region")
     private String region;
+
+    // Default constructor
+    public Microhub() {}
+
+    // Constructor with essential parameters
+    public Microhub(String microhubName, String location, String region) {
+        this.microhubName = microhubName;
+        this.location = location;
+        this.region = region;
+    }
+
+    // Getters and Setters
+    public Long getMicrohubId() {
+        return microhubId;
+    }
+
+    public void setMicrohubId(Long microhubId) {
+        this.microhubId = microhubId;
+    }
+
+    public String getMicrohubName() {
+        return microhubName;
+    }
+
+    public void setMicrohubName(String microhubName) {
+        this.microhubName = microhubName;
+    }
+
+    public String getLocation() {
+        return location;
+    }
+
+    public void setLocation(String location) {
+        this.location = location;
+    }
+
+    public String getRegion() {
+        return region;
+    }
+
+    public void setRegion(String region) {
+        this.region = region;
+    }
 }

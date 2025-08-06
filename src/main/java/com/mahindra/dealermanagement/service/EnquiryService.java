@@ -7,8 +7,7 @@ import com.mahindra.dealermanagement.entity.EnquiryVehicleDetail;
 import com.mahindra.dealermanagement.repository.EnquiryRepository;
 import com.mahindra.dealermanagement.repository.EnquiryVehicleDetailRepository;
 import com.mahindra.dealermanagement.common.enums.EnquiryStage;
-import lombok.RequiredArgsConstructor;
-import lombok.extern.slf4j.Slf4j;
+
 import org.springframework.beans.BeanUtils;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -20,8 +19,6 @@ import java.util.List;
 import java.util.stream.Collectors;
 
 @Service
-@RequiredArgsConstructor
-@Slf4j
 @Transactional
 public class EnquiryService {
 
@@ -31,8 +28,20 @@ public class EnquiryService {
     private final UserService userService;
     private final MicrohubService microhubService;
 
+    public EnquiryService(EnquiryRepository enquiryRepository, 
+                         EnquiryVehicleDetailRepository vehicleDetailRepository,
+                         CustomerService customerService, 
+                         UserService userService, 
+                         MicrohubService microhubService) {
+        this.enquiryRepository = enquiryRepository;
+        this.vehicleDetailRepository = vehicleDetailRepository;
+        this.customerService = customerService;
+        this.userService = userService;
+        this.microhubService = microhubService;
+    }
+
     public EnquiryResponse createEnquiry(EnquiryCreateRequest request) {
-        log.info("Creating enquiry for customer: {}", request.getCustomerId());
+        System.out.println("Creating enquiry for customer: " + request.getCustomerId());
         
         // Validate dependencies
         customerService.validateCustomerExists(request.getCustomerId());
@@ -42,24 +51,23 @@ public class EnquiryService {
         }
 
         // Create enquiry entity
-        Enquiry enquiry = Enquiry.builder()
-                .enquiryNo(generateEnquiryNumber())
-                .prospectNo(request.getProspectNo() != null ? request.getProspectNo() : generateProspectNumber())
-                .enquiryDate(request.getEnquiryDate())
-                .prospectDate(request.getProspectDate())
-                .customerId(request.getCustomerId())
-                .userId(request.getUserId())
-                .microhubId(request.getMicrohubId())
-                .enquiryStage(request.getEnquiryStage())
-                .sourceOfEnquiry(request.getSourceOfEnquiry())
-                .segment(request.getSegment())
-                .exchangeVehicleInfo(request.getExchangeVehicleInfo())
-                .multipleContacts(request.getMultipleContacts())
-                .priority(request.getPriority())
-                .expectedClosureDate(request.getExpectedClosureDate())
-                .remarks(request.getRemarks())
-                .isActive(true)
-                .build();
+        Enquiry enquiry = new Enquiry();
+        enquiry.setEnquiryNo(generateEnquiryNumber());
+        enquiry.setProspectNo(request.getProspectNo() != null ? request.getProspectNo() : generateProspectNumber());
+        enquiry.setEnquiryDate(request.getEnquiryDate());
+        enquiry.setProspectDate(request.getProspectDate());
+        enquiry.setCustomerId(request.getCustomerId());
+        enquiry.setUserId(request.getUserId());
+        enquiry.setMicrohubId(request.getMicrohubId());
+        enquiry.setEnquiryStage(request.getEnquiryStage());
+        enquiry.setSourceOfEnquiry(request.getSourceOfEnquiry());
+        enquiry.setSegment(request.getSegment());
+        enquiry.setExchangeVehicleInfo(request.getExchangeVehicleInfo());
+        enquiry.setMultipleContacts(request.getMultipleContacts());
+        enquiry.setPriority(request.getPriority());
+        enquiry.setExpectedClosureDate(request.getExpectedClosureDate());
+        enquiry.setRemarks(request.getRemarks());
+        enquiry.setIsActive(true);
 
         Enquiry savedEnquiry = enquiryRepository.save(enquiry);
 
@@ -78,7 +86,7 @@ public class EnquiryService {
             vehicleDetailRepository.saveAll(vehicleDetails);
         }
 
-        log.info("Enquiry created successfully with ID: {}", savedEnquiry.getEnquiryId());
+        System.out.println("Enquiry created successfully with ID: " + savedEnquiry.getEnquiryId());
         return convertToResponse(savedEnquiry);
     }
 
