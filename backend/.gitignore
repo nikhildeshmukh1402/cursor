@@ -1,0 +1,12 @@
+target/
+!.mvn/wrapper/maven-wrapper.jar
+!.mvn/wrapper/maven-wrapper.properties
+!.mvn/wrapper/MavenWrapperDownloader.java
+.mvn/
+.idea/
+.classpath
+.project
+.settings/
+*.iml
+*.log
+hs_err_pid*
